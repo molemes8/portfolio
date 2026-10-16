@@ -11,6 +11,8 @@ interface UseMarqueeReturn {
   trackRef: React.RefObject<HTMLDivElement | null>;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
+  onTouchStart: () => void;
+  onTouchEnd: () => void;
 }
 
 /**
@@ -40,15 +42,17 @@ export function useMarquee({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     function tick() {
-      posRef.current -= speed;
+      if (!pausedRef.current) {
+        posRef.current -= speed;
 
-      // Reset when we've scrolled exactly half (the duplicate half)
-      const halfWidth = track!.scrollWidth / 2;
-      if (Math.abs(posRef.current) >= halfWidth) {
-        posRef.current = 0;
+        // Reset when we've scrolled exactly half (the duplicate half)
+        const halfWidth = track!.scrollWidth / 2;
+        if (Math.abs(posRef.current) >= halfWidth) {
+          posRef.current = 0;
+        }
+
+        track!.style.transform = `translateX(${posRef.current}px)`;
       }
-
-      track!.style.transform = `translateX(${posRef.current}px)`;
       rafRef.current = requestAnimationFrame(tick);
     }
 
@@ -56,9 +60,14 @@ export function useMarquee({
     return () => cancelAnimationFrame(rafRef.current);
   }, [speed]);
 
+  const pause = () => { pausedRef.current = true; };
+  const resume = () => { pausedRef.current = false; };
+
   return {
     trackRef,
-    onMouseEnter: () => { pausedRef.current = true; },
-    onMouseLeave: () => { pausedRef.current = false; },
+    onMouseEnter: pause,
+    onMouseLeave: resume,
+    onTouchStart: pause,
+    onTouchEnd: resume,
   };
 }

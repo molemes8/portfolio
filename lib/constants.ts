@@ -1,6 +1,3 @@
-import tomemeiImg from "@/public/tomemei.png";
-import lalieImg from "@/public/lalie.png";
-
 export const NAV_ITEMS = [
   { label: "~/sobre", href: "#sobre", id: "sobre" },
   { label: "~/projetos", href: "#projetos", id: "projetos" },
@@ -26,7 +23,7 @@ export const PROJECTS = [
     align: "left" as const,
     mockupUrl: "base-mini.vercel.app",
     mockupColor: "#6B9E97",
-    image: tomemeiImg,
+    image: "/tomemei.png",
     terminalLines: [
       { text: "$ deploy base-mini", check: false },
       { text: "checkout: mercado pago", check: true },
@@ -62,7 +59,7 @@ export const PROJECTS = [
     align: "right" as const,
     mockupUrl: "lalie-admin.vercel.app",
     mockupColor: "#8FCFC3",
-    image: lalieImg,
+    image: "/lalie.png",
     terminalLines: [
       { text: "$ init lalie-admin", check: false },
       { text: "orçamentos: autocomplete", check: true },
@@ -93,18 +90,18 @@ export const PROJECTS = [
 
 /** Items for the infinite marquee ticker in the Stack section */
 export const STACK_TICKER_ITEMS = [
-  { name: "React",        icon: "/icons/react.svg",      color: "#61DAFB" },
-  { name: "Next.js",      icon: "/icons/nextjs.svg",     color: "#E7ECEF" },
-  { name: "TypeScript",   icon: "/icons/typescript.svg", color: "#3178C6" },
-  { name: "Tailwind CSS", icon: "/icons/tailwind.svg",   color: "#06B6D4" },
-  { name: "Angular",      icon: "/icons/angular.svg",    color: "#DD0031" },
-  { name: "Go",           icon: "/icons/go.svg",         color: "#00ADD8" },
-  { name: "Supabase",     icon: "/icons/supabase.svg",   color: "#3ECF8E" },
-  { name: "PostgreSQL",   icon: "/icons/postgresql.svg", color: "#4169E1" },
-  { name: "Python",       icon: "/icons/python.svg",     color: "#3776AB" },
-  { name: "Vercel",       icon: "/icons/vercel.svg",     color: "#E7ECEF" },
-  { name: "Git",          icon: "/icons/git.svg",        color: "#F05032" },
-  { name: "Zustand",      icon: "/icons/zustand.svg",    color: "#8FCFC3" },
+  { name: "React", icon: "/icons/react.svg", color: "#61DAFB" },
+  { name: "Next.js", icon: "/icons/nextjs.svg", color: "#E7ECEF" },
+  { name: "TypeScript", icon: "/icons/typescript.svg", color: "#3178C6" },
+  { name: "Tailwind CSS", icon: "/icons/tailwind.svg", color: "#06B6D4" },
+  { name: "Angular", icon: "/icons/angular.svg", color: "#DD0031" },
+  { name: "Go", icon: "/icons/go.svg", color: "#00ADD8" },
+  { name: "Supabase", icon: "/icons/supabase.svg", color: "#3ECF8E" },
+  { name: "PostgreSQL", icon: "/icons/postgresql.svg", color: "#4169E1" },
+  { name: "Python", icon: "/icons/python.svg", color: "#3776AB" },
+  { name: "Vercel", icon: "/icons/vercel.svg", color: "#E7ECEF" },
+  { name: "Git", icon: "/icons/git.svg", color: "#F05032" },
+  { name: "Zustand", icon: "/icons/zustand.svg", color: "#8FCFC3" },
 ] as const;
 
 export const EXPERIENCE = [

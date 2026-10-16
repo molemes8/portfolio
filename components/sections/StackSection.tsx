@@ -20,7 +20,7 @@ function termName(str: string) {
 }
 
 export default function StackSection() {
-  const { trackRef, onMouseEnter, onMouseLeave } = useMarquee({ speed: 0.6 });
+  const { trackRef, onMouseEnter, onMouseLeave, onTouchStart, onTouchEnd } = useMarquee({ speed: 0.6 });
 
   return (
     <section id="stack" className="section" aria-labelledby="stack-title">
@@ -44,6 +44,8 @@ export default function StackSection() {
         aria-label="Tecnologias que utilizo"
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
       >
         {/* aria-hidden because icons are decorative; category list below is the real content */}
         <div ref={trackRef} className="stack-ticker__track" aria-hidden="true">
