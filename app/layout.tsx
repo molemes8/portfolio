@@ -19,19 +19,30 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Matheus Lemes", url: "https://github.com/4matheuslemes" }],
   creator: "Matheus Lemes",
+  metadataBase: new URL("https://molemes.vercel.app"),
   openGraph: {
     type: "website",
     locale: "pt_BR",
+    url: "https://molemes.vercel.app",
     title: "Matheus Lemes — Front-end Developer",
     description:
       "Desenvolvedor front-end focado em React, Next.js e TypeScript. Construo interfaces que resolvem problema de negócio real.",
     siteName: "Matheus Lemes",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 627,
+        alt: "Matheus Lemes — Desenvolvedor Front-End",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Matheus Lemes — Front-end Developer",
     description:
       "Desenvolvedor front-end focado em React, Next.js e TypeScript.",
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
